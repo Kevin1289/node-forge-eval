@@ -1,0 +1,13 @@
+{
+  "nodes": [
+    { "id": "grid", "type": "Grid" },
+    { "id": "comb", "type": "CombineXYZ" },
+    { "id": "tr", "type": "TransformGeometry" },
+    { "id": "out", "type": "GroupOutput" }
+  ],
+  "links": [
+    { "from": ["grid", "Mesh"], "to": ["tr", "Geometry"] },
+    { "from": ["comb", "Vector"], "to": ["tr", "Translation"] },
+    { "from": ["tr", "Geometry"], "to": ["out", "Geometry"] }
+  ]
+}

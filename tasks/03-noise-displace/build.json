@@ -1,0 +1,15 @@
+{
+  "correct": "correct",
+  "candidates": [
+    { "name": "correct", "label": "correct", "perturb": null,
+      "description": "Noise Fac → Combine XYZ Z → Set Position Offset, applied to the grid. Scalar→Float and Vector→Vector all check out." },
+    { "name": "wrong_type_mismatch", "label": "wrong",
+      "perturb": { "type": "type_mismatch", "link": 0, "to_socket": "Position" },
+      "failure_class": "type-mismatch",
+      "description": "Feeds the grid Geometry into Set Position's Position (Vector) input — a Geometry→Vector mismatch." },
+    { "name": "wrong_invented_socket", "label": "wrong",
+      "perturb": { "type": "invent_socket", "link": 1 },
+      "failure_class": "invented-socket",
+      "description": "Targets a 'Z_typo' socket that doesn't exist on Combine XYZ." }
+  ]
+}

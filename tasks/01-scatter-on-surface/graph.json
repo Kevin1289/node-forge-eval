@@ -1,0 +1,15 @@
+{
+  "nodes": [
+    { "id": "grid", "type": "Grid" },
+    { "id": "dist", "type": "DistributePointsOnFaces" },
+    { "id": "ico", "type": "IcoSphere" },
+    { "id": "inst", "type": "InstanceOnPoints" },
+    { "id": "out", "type": "GroupOutput" }
+  ],
+  "links": [
+    { "from": ["grid", "Mesh"], "to": ["dist", "Mesh"] },
+    { "from": ["dist", "Points"], "to": ["inst", "Points"] },
+    { "from": ["ico", "Mesh"], "to": ["inst", "Instance"] },
+    { "from": ["inst", "Instances"], "to": ["out", "Geometry"] }
+  ]
+}

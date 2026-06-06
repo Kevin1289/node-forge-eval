@@ -1,0 +1,7 @@
+{
+  "id": "02-transform-array",
+  "title": "Translate a grid by a computed vector",
+  "category": "geometry-nodes",
+  "difficulty": "easy",
+  "prompt": "Build a Geometry Nodes graph that transforms a grid by a translation vector assembled from Combine XYZ, then outputs the result."
+}

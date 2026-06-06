@@ -1,0 +1,751 @@
+{
+  "suite": "node-forge-eval",
+  "mode": "offline",
+  "categories": [
+    "geometry-nodes"
+  ],
+  "tasks": [
+    {
+      "id": "01-scatter-on-surface",
+      "title": "Scatter instances on a surface",
+      "category": "geometry-nodes",
+      "difficulty": "easy",
+      "prompt": "Build a Geometry Nodes graph that distributes points on a grid and instances an ico-sphere on each point, then outputs the instances.",
+      "candidates": [
+        {
+          "name": "correct",
+          "label": "correct",
+          "failure_class": null,
+          "description": "Grid \u2192 DistributePointsOnFaces \u2192 InstanceOnPoints (ico-sphere) \u2192 Group Output. Every socket and type checks out.",
+          "passed": true,
+          "detail": "valid graph (5 nodes, all sockets/types/topology OK)",
+          "graph": {
+            "nodes": [
+              {
+                "id": "grid",
+                "type": "Grid"
+              },
+              {
+                "id": "dist",
+                "type": "DistributePointsOnFaces"
+              },
+              {
+                "id": "ico",
+                "type": "IcoSphere"
+              },
+              {
+                "id": "inst",
+                "type": "InstanceOnPoints"
+              },
+              {
+                "id": "out",
+                "type": "GroupOutput"
+              }
+            ],
+            "links": [
+              {
+                "from": [
+                  "grid",
+                  "Mesh"
+                ],
+                "to": [
+                  "dist",
+                  "Mesh"
+                ]
+              },
+              {
+                "from": [
+                  "dist",
+                  "Points"
+                ],
+                "to": [
+                  "inst",
+                  "Points"
+                ]
+              },
+              {
+                "from": [
+                  "ico",
+                  "Mesh"
+                ],
+                "to": [
+                  "inst",
+                  "Instance"
+                ]
+              },
+              {
+                "from": [
+                  "inst",
+                  "Instances"
+                ],
+                "to": [
+                  "out",
+                  "Geometry"
+                ]
+              }
+            ]
+          },
+          "issues": []
+        },
+        {
+          "name": "wrong_invented_socket",
+          "label": "wrong",
+          "failure_class": "invented-socket",
+          "description": "Connects to a socket 'Points_typo' that doesn't exist on InstanceOnPoints \u2014 the hallucinated socket LLMs invent.",
+          "passed": false,
+          "detail": "invented-socket: InstanceOnPoints has no input 'Points_typo'",
+          "graph": {
+            "nodes": [
+              {
+                "id": "grid",
+                "type": "Grid"
+              },
+              {
+                "id": "dist",
+                "type": "DistributePointsOnFaces"
+              },
+              {
+                "id": "ico",
+                "type": "IcoSphere"
+              },
+              {
+                "id": "inst",
+                "type": "InstanceOnPoints"
+              },
+              {
+                "id": "out",
+                "type": "GroupOutput"
+              }
+            ],
+            "links": [
+              {
+                "from": [
+                  "grid",
+                  "Mesh"
+                ],
+                "to": [
+                  "dist",
+                  "Mesh"
+                ]
+              },
+              {
+                "from": [
+                  "dist",
+                  "Points"
+                ],
+                "to": [
+                  "inst",
+                  "Points_typo"
+                ]
+              },
+              {
+                "from": [
+                  "ico",
+                  "Mesh"
+                ],
+                "to": [
+                  "inst",
+                  "Instance"
+                ]
+              },
+              {
+                "from": [
+                  "inst",
+                  "Instances"
+                ],
+                "to": [
+                  "out",
+                  "Geometry"
+                ]
+              }
+            ]
+          },
+          "issues": [
+            {
+              "type": "invented-socket",
+              "node": "inst",
+              "socket": "Points_typo",
+              "link": 1,
+              "detail": "InstanceOnPoints has no input 'Points_typo'"
+            }
+          ]
+        },
+        {
+          "name": "wrong_type_mismatch",
+          "label": "wrong",
+          "failure_class": "type-mismatch",
+          "description": "Feeds the grid Geometry into the Density (Float) input \u2014 a Geometry\u2192Float type mismatch.",
+          "passed": false,
+          "detail": "type-mismatch: Geometry \u2192 Float (grid.Mesh \u2192 dist.Density)",
+          "graph": {
+            "nodes": [
+              {
+                "id": "grid",
+                "type": "Grid"
+              },
+              {
+                "id": "dist",
+                "type": "DistributePointsOnFaces"
+              },
+              {
+                "id": "ico",
+                "type": "IcoSphere"
+              },
+              {
+                "id": "inst",
+                "type": "InstanceOnPoints"
+              },
+              {
+                "id": "out",
+                "type": "GroupOutput"
+              }
+            ],
+            "links": [
+              {
+                "from": [
+                  "grid",
+                  "Mesh"
+                ],
+                "to": [
+                  "dist",
+                  "Density"
+                ]
+              },
+              {
+                "from": [
+                  "dist",
+                  "Points"
+                ],
+                "to": [
+                  "inst",
+                  "Points"
+                ]
+              },
+              {
+                "from": [
+                  "ico",
+                  "Mesh"
+                ],
+                "to": [
+                  "inst",
+                  "Instance"
+                ]
+              },
+              {
+                "from": [
+                  "inst",
+                  "Instances"
+                ],
+                "to": [
+                  "out",
+                  "Geometry"
+                ]
+              }
+            ]
+          },
+          "issues": [
+            {
+              "type": "type-mismatch",
+              "link": 0,
+              "detail": "Geometry \u2192 Float (grid.Mesh \u2192 dist.Density)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "02-transform-array",
+      "title": "Translate a grid by a computed vector",
+      "category": "geometry-nodes",
+      "difficulty": "easy",
+      "prompt": "Build a Geometry Nodes graph that transforms a grid by a translation vector assembled from Combine XYZ, then outputs the result.",
+      "candidates": [
+        {
+          "name": "correct",
+          "label": "correct",
+          "failure_class": null,
+          "description": "Grid \u2192 Transform (translation from Combine XYZ) \u2192 Group Output.",
+          "passed": true,
+          "detail": "valid graph (4 nodes, all sockets/types/topology OK)",
+          "graph": {
+            "nodes": [
+              {
+                "id": "grid",
+                "type": "Grid"
+              },
+              {
+                "id": "comb",
+                "type": "CombineXYZ"
+              },
+              {
+                "id": "tr",
+                "type": "TransformGeometry"
+              },
+              {
+                "id": "out",
+                "type": "GroupOutput"
+              }
+            ],
+            "links": [
+              {
+                "from": [
+                  "grid",
+                  "Mesh"
+                ],
+                "to": [
+                  "tr",
+                  "Geometry"
+                ]
+              },
+              {
+                "from": [
+                  "comb",
+                  "Vector"
+                ],
+                "to": [
+                  "tr",
+                  "Translation"
+                ]
+              },
+              {
+                "from": [
+                  "tr",
+                  "Geometry"
+                ],
+                "to": [
+                  "out",
+                  "Geometry"
+                ]
+              }
+            ]
+          },
+          "issues": []
+        },
+        {
+          "name": "wrong_cycle",
+          "label": "wrong",
+          "failure_class": "cycle",
+          "description": "Feeds Transform's output back into its own Geometry input \u2014 a feedback cycle (GPT-4 famously can't even detect cycles in a text-described graph).",
+          "passed": false,
+          "detail": "cycle: the graph contains a feedback cycle",
+          "graph": {
+            "nodes": [
+              {
+                "id": "grid",
+                "type": "Grid"
+              },
+              {
+                "id": "comb",
+                "type": "CombineXYZ"
+              },
+              {
+                "id": "tr",
+                "type": "TransformGeometry"
+              },
+              {
+                "id": "out",
+                "type": "GroupOutput"
+              }
+            ],
+            "links": [
+              {
+                "from": [
+                  "grid",
+                  "Mesh"
+                ],
+                "to": [
+                  "tr",
+                  "Geometry"
+                ]
+              },
+              {
+                "from": [
+                  "comb",
+                  "Vector"
+                ],
+                "to": [
+                  "tr",
+                  "Translation"
+                ]
+              },
+              {
+                "from": [
+                  "tr",
+                  "Geometry"
+                ],
+                "to": [
+                  "out",
+                  "Geometry"
+                ]
+              },
+              {
+                "from": [
+                  "tr",
+                  "Geometry"
+                ],
+                "to": [
+                  "tr",
+                  "Geometry"
+                ]
+              }
+            ]
+          },
+          "issues": [
+            {
+              "type": "cycle",
+              "detail": "the graph contains a feedback cycle"
+            }
+          ]
+        },
+        {
+          "name": "wrong_disconnected",
+          "label": "wrong",
+          "failure_class": "disconnected-output",
+          "description": "Drops the final link, leaving the Group Output's Geometry input unconnected \u2014 the graph produces nothing.",
+          "passed": false,
+          "detail": "disconnected-output: Group Output 'Geometry' is not connected",
+          "graph": {
+            "nodes": [
+              {
+                "id": "grid",
+                "type": "Grid"
+              },
+              {
+                "id": "comb",
+                "type": "CombineXYZ"
+              },
+              {
+                "id": "tr",
+                "type": "TransformGeometry"
+              },
+              {
+                "id": "out",
+                "type": "GroupOutput"
+              }
+            ],
+            "links": [
+              {
+                "from": [
+                  "grid",
+                  "Mesh"
+                ],
+                "to": [
+                  "tr",
+                  "Geometry"
+                ]
+              },
+              {
+                "from": [
+                  "comb",
+                  "Vector"
+                ],
+                "to": [
+                  "tr",
+                  "Translation"
+                ]
+              }
+            ]
+          },
+          "issues": [
+            {
+              "type": "disconnected-output",
+              "node": "out",
+              "socket": "Geometry",
+              "detail": "Group Output 'Geometry' is not connected"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "03-noise-displace",
+      "title": "Displace a grid by noise",
+      "category": "geometry-nodes",
+      "difficulty": "medium",
+      "prompt": "Build a Geometry Nodes graph that displaces a grid along Z by a noise texture: route the noise Fac into Combine XYZ's Z, and use that as the Set Position offset.",
+      "candidates": [
+        {
+          "name": "correct",
+          "label": "correct",
+          "failure_class": null,
+          "description": "Noise Fac \u2192 Combine XYZ Z \u2192 Set Position Offset, applied to the grid. Scalar\u2192Float and Vector\u2192Vector all check out.",
+          "passed": true,
+          "detail": "valid graph (5 nodes, all sockets/types/topology OK)",
+          "graph": {
+            "nodes": [
+              {
+                "id": "grid",
+                "type": "Grid"
+              },
+              {
+                "id": "noise",
+                "type": "NoiseTexture"
+              },
+              {
+                "id": "comb",
+                "type": "CombineXYZ"
+              },
+              {
+                "id": "setpos",
+                "type": "SetPosition"
+              },
+              {
+                "id": "out",
+                "type": "GroupOutput"
+              }
+            ],
+            "links": [
+              {
+                "from": [
+                  "grid",
+                  "Mesh"
+                ],
+                "to": [
+                  "setpos",
+                  "Geometry"
+                ]
+              },
+              {
+                "from": [
+                  "noise",
+                  "Fac"
+                ],
+                "to": [
+                  "comb",
+                  "Z"
+                ]
+              },
+              {
+                "from": [
+                  "comb",
+                  "Vector"
+                ],
+                "to": [
+                  "setpos",
+                  "Offset"
+                ]
+              },
+              {
+                "from": [
+                  "setpos",
+                  "Geometry"
+                ],
+                "to": [
+                  "out",
+                  "Geometry"
+                ]
+              }
+            ]
+          },
+          "issues": []
+        },
+        {
+          "name": "wrong_type_mismatch",
+          "label": "wrong",
+          "failure_class": "type-mismatch",
+          "description": "Feeds the grid Geometry into Set Position's Position (Vector) input \u2014 a Geometry\u2192Vector mismatch.",
+          "passed": false,
+          "detail": "type-mismatch: Geometry \u2192 Vector (grid.Mesh \u2192 setpos.Position)",
+          "graph": {
+            "nodes": [
+              {
+                "id": "grid",
+                "type": "Grid"
+              },
+              {
+                "id": "noise",
+                "type": "NoiseTexture"
+              },
+              {
+                "id": "comb",
+                "type": "CombineXYZ"
+              },
+              {
+                "id": "setpos",
+                "type": "SetPosition"
+              },
+              {
+                "id": "out",
+                "type": "GroupOutput"
+              }
+            ],
+            "links": [
+              {
+                "from": [
+                  "grid",
+                  "Mesh"
+                ],
+                "to": [
+                  "setpos",
+                  "Position"
+                ]
+              },
+              {
+                "from": [
+                  "noise",
+                  "Fac"
+                ],
+                "to": [
+                  "comb",
+                  "Z"
+                ]
+              },
+              {
+                "from": [
+                  "comb",
+                  "Vector"
+                ],
+                "to": [
+                  "setpos",
+                  "Offset"
+                ]
+              },
+              {
+                "from": [
+                  "setpos",
+                  "Geometry"
+                ],
+                "to": [
+                  "out",
+                  "Geometry"
+                ]
+              }
+            ]
+          },
+          "issues": [
+            {
+              "type": "type-mismatch",
+              "link": 0,
+              "detail": "Geometry \u2192 Vector (grid.Mesh \u2192 setpos.Position)"
+            }
+          ]
+        },
+        {
+          "name": "wrong_invented_socket",
+          "label": "wrong",
+          "failure_class": "invented-socket",
+          "description": "Targets a 'Z_typo' socket that doesn't exist on Combine XYZ.",
+          "passed": false,
+          "detail": "invented-socket: CombineXYZ has no input 'Z_typo'",
+          "graph": {
+            "nodes": [
+              {
+                "id": "grid",
+                "type": "Grid"
+              },
+              {
+                "id": "noise",
+                "type": "NoiseTexture"
+              },
+              {
+                "id": "comb",
+                "type": "CombineXYZ"
+              },
+              {
+                "id": "setpos",
+                "type": "SetPosition"
+              },
+              {
+                "id": "out",
+                "type": "GroupOutput"
+              }
+            ],
+            "links": [
+              {
+                "from": [
+                  "grid",
+                  "Mesh"
+                ],
+                "to": [
+                  "setpos",
+                  "Geometry"
+                ]
+              },
+              {
+                "from": [
+                  "noise",
+                  "Fac"
+                ],
+                "to": [
+                  "comb",
+                  "Z_typo"
+                ]
+              },
+              {
+                "from": [
+                  "comb",
+                  "Vector"
+                ],
+                "to": [
+                  "setpos",
+                  "Offset"
+                ]
+              },
+              {
+                "from": [
+                  "setpos",
+                  "Geometry"
+                ],
+                "to": [
+                  "out",
+                  "Geometry"
+                ]
+              }
+            ]
+          },
+          "issues": [
+            {
+              "type": "invented-socket",
+              "node": "comb",
+              "socket": "Z_typo",
+              "link": 1,
+              "detail": "CombineXYZ has no input 'Z_typo'"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "leaderboard": [
+    {
+      "model": "expert",
+      "overall": 1.0,
+      "solved": 3,
+      "total": 3,
+      "by_category": {
+        "geometry-nodes": 1.0
+      }
+    },
+    {
+      "model": "naive-llm",
+      "overall": 0.0,
+      "solved": 0,
+      "total": 3,
+      "by_category": {
+        "geometry-nodes": 0.0
+      }
+    }
+  ],
+  "failure_taxonomy": [
+    {
+      "failure_class": "invented-socket",
+      "count": 2,
+      "example_task": "01-scatter-on-surface"
+    },
+    {
+      "failure_class": "type-mismatch",
+      "count": 2,
+      "example_task": "01-scatter-on-surface"
+    },
+    {
+      "failure_class": "cycle",
+      "count": 1,
+      "example_task": "02-transform-array"
+    },
+    {
+      "failure_class": "disconnected-output",
+      "count": 1,
+      "example_task": "02-transform-array"
+    }
+  ]
+}

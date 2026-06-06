@@ -1,0 +1,15 @@
+{
+  "nodes": [
+    { "id": "grid", "type": "Grid" },
+    { "id": "noise", "type": "NoiseTexture" },
+    { "id": "comb", "type": "CombineXYZ" },
+    { "id": "setpos", "type": "SetPosition" },
+    { "id": "out", "type": "GroupOutput" }
+  ],
+  "links": [
+    { "from": ["grid", "Mesh"], "to": ["setpos", "Geometry"] },
+    { "from": ["noise", "Fac"], "to": ["comb", "Z"] },
+    { "from": ["comb", "Vector"], "to": ["setpos", "Offset"] },
+    { "from": ["setpos", "Geometry"], "to": ["out", "Geometry"] }
+  ]
+}

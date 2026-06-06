@@ -1,0 +1,7 @@
+{
+  "id": "01-scatter-on-surface",
+  "title": "Scatter instances on a surface",
+  "category": "geometry-nodes",
+  "difficulty": "easy",
+  "prompt": "Build a Geometry Nodes graph that distributes points on a grid and instances an ico-sphere on each point, then outputs the instances."
+}

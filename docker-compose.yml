@@ -1,0 +1,12 @@
+name: node-forge-eval
+
+services:
+  worker:
+    build:
+      context: .
+      dockerfile: infra/worker/Dockerfile
+    volumes:
+      - .:/app
+    working_dir: /app
+    environment:
+      PYTHONPATH: /app

@@ -1,0 +1,15 @@
+{
+  "correct": "correct",
+  "candidates": [
+    { "name": "correct", "label": "correct", "perturb": null,
+      "description": "Grid → Transform (translation from Combine XYZ) → Group Output." },
+    { "name": "wrong_cycle", "label": "wrong",
+      "perturb": { "type": "cycle", "from": ["tr", "Geometry"], "to": ["tr", "Geometry"] },
+      "failure_class": "cycle",
+      "description": "Feeds Transform's output back into its own Geometry input — a feedback cycle (GPT-4 famously can't even detect cycles in a text-described graph)." },
+    { "name": "wrong_disconnected", "label": "wrong",
+      "perturb": { "type": "disconnect", "link": 2 },
+      "failure_class": "disconnected-output",
+      "description": "Drops the final link, leaving the Group Output's Geometry input unconnected — the graph produces nothing." }
+  ]
+}

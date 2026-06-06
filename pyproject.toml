@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nodeforge"
+version = "0.1.0"
+description = "node-forge-eval: a benchmark for the one thing LLMs provably can't do in 3D — wire a node graph. Validates Geometry-Nodes/shader graphs (socket existence, type compatibility, cycles) against a real Blender node catalog, with labeled corruptions."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []   # pure stdlib
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+nodeforge = "nodeforge.cli:main"
+
+[tool.setuptools]
+packages = ["nodeforge", "nodeforge.verifiers"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

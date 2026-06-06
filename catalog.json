@@ -1,0 +1,19 @@
+{
+  "_comment": "Curated subset of Blender Geometry Nodes definitions (socket names + data types), grounded in real Blender 4.x nodes. Regenerable via tools/export_node_catalog.py inside Blender.",
+  "types": ["Geometry", "Float", "Int", "Bool", "Vector", "Color", "String"],
+  "nodes": {
+    "GroupInput":              { "inputs": {}, "outputs": { "Geometry": "Geometry" } },
+    "GroupOutput":             { "inputs": { "Geometry": "Geometry" }, "outputs": {} },
+    "Grid":                    { "inputs": { "Size X": "Float", "Size Y": "Float", "Vertices X": "Int", "Vertices Y": "Int" }, "outputs": { "Mesh": "Geometry", "UV Map": "Vector" } },
+    "IcoSphere":               { "inputs": { "Radius": "Float", "Subdivisions": "Int" }, "outputs": { "Mesh": "Geometry", "UV Map": "Vector" } },
+    "DistributePointsOnFaces": { "inputs": { "Mesh": "Geometry", "Selection": "Bool", "Density": "Float", "Seed": "Int" }, "outputs": { "Points": "Geometry", "Normal": "Vector", "Rotation": "Vector" } },
+    "InstanceOnPoints":        { "inputs": { "Points": "Geometry", "Selection": "Bool", "Instance": "Geometry", "Rotation": "Vector", "Scale": "Vector" }, "outputs": { "Instances": "Geometry" } },
+    "RealizeInstances":        { "inputs": { "Geometry": "Geometry" }, "outputs": { "Geometry": "Geometry" } },
+    "SetPosition":             { "inputs": { "Geometry": "Geometry", "Selection": "Bool", "Position": "Vector", "Offset": "Vector" }, "outputs": { "Geometry": "Geometry" } },
+    "TransformGeometry":       { "inputs": { "Geometry": "Geometry", "Translation": "Vector", "Rotation": "Vector", "Scale": "Vector" }, "outputs": { "Geometry": "Geometry" } },
+    "JoinGeometry":            { "inputs": { "Geometry": "Geometry" }, "outputs": { "Geometry": "Geometry" }, "multi_input": ["Geometry"] },
+    "CombineXYZ":              { "inputs": { "X": "Float", "Y": "Float", "Z": "Float" }, "outputs": { "Vector": "Vector" } },
+    "Math":                    { "inputs": { "Value": "Float", "Value_001": "Float" }, "outputs": { "Value": "Float" } },
+    "NoiseTexture":            { "inputs": { "Scale": "Float", "Detail": "Float", "Roughness": "Float" }, "outputs": { "Fac": "Float", "Color": "Color" } }
+  }
+}

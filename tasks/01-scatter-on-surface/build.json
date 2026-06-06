@@ -1,0 +1,15 @@
+{
+  "correct": "correct",
+  "candidates": [
+    { "name": "correct", "label": "correct", "perturb": null,
+      "description": "Grid → DistributePointsOnFaces → InstanceOnPoints (ico-sphere) → Group Output. Every socket and type checks out." },
+    { "name": "wrong_invented_socket", "label": "wrong",
+      "perturb": { "type": "invent_socket", "link": 1 },
+      "failure_class": "invented-socket",
+      "description": "Connects to a socket 'Points_typo' that doesn't exist on InstanceOnPoints — the hallucinated socket LLMs invent." },
+    { "name": "wrong_type_mismatch", "label": "wrong",
+      "perturb": { "type": "type_mismatch", "link": 0, "to_socket": "Density" },
+      "failure_class": "type-mismatch",
+      "description": "Feeds the grid Geometry into the Density (Float) input — a Geometry→Float type mismatch." }
+  ]
+}

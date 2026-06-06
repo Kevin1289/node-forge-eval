@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Node / Next.js
+node_modules/
+dashboard/.next/
+dashboard/out/
+dashboard/public/results.json
+
+# Env / secrets
+.env
+*.key
+*-sa.json
+gcp-credentials*.json
+
+# OS
+.DS_Store

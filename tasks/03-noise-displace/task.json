@@ -1,0 +1,7 @@
+{
+  "id": "03-noise-displace",
+  "title": "Displace a grid by noise",
+  "category": "geometry-nodes",
+  "difficulty": "medium",
+  "prompt": "Build a Geometry Nodes graph that displaces a grid along Z by a noise texture: route the noise Fac into Combine XYZ's Z, and use that as the Set Position offset."
+}
